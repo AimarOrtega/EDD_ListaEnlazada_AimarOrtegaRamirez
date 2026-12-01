@@ -212,5 +212,52 @@ namespace EDD_ListaEnlazada_AimarOrtegaRamirez
             }
             return primos;
         }
+
+        //11. Busqueda secuencial
+        public int BusquedaSecuencial(int valor)
+        {
+            Nodo? actual = _inicio;
+            int posicion = 0;
+            while (actual != null)
+            {
+                if (actual.Dato == valor)
+                    return posicion;
+                actual = actual.Siguiente;
+                posicion++;
+            }
+            return -1;      //no se encontro
+        }
+        //12. Busqueda secuencial mejorada 
+        public int BusquedaSecuencialMejorada(int valor, out int comparaciones)
+        {
+            comparaciones = 0;
+            Nodo? actual = _inicio;
+            int posicion = 0;
+            while (actual != null)
+            {
+                comparaciones++;
+                if (actual.Dato == valor)
+                    return posicion;
+                actual = actual.Siguiente;
+                posicion++;
+            }
+            return -1;
+        }
+
+        //13. Buscar todos
+        public MiListaEnlazada BuscarTodos(int valor)
+        {
+            MiListaEnlazada posiciones = new MiListaEnlazada();
+            Nodo? actual = _inicio;
+            int posicion = 0;
+            while (actual != null)
+            {
+                if (actual.Dato == valor)
+                    posiciones.Agregar(posicion);
+                actual = actual.Siguiente;
+                posicion++;
+            }
+            return posiciones;
+        }
     }
 }
