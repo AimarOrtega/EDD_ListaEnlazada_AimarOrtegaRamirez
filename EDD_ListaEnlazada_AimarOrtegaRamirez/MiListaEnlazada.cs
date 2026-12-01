@@ -27,10 +27,11 @@ namespace EDD_ListaEnlazada_AimarOrtegaRamirez
         public int Cantidad
         {
             get { return _cantidad; }
+            set { _cantidad = value; }
         }
 
         //metodos
-        private Nodo ObtenerNodo(int posicion)
+        private Nodo ObtenerNodo(int posicion)      //devuelve el nodo de la posicion enviada
         {
             Nodo actual = _inicio!;
             for (int i = 0; i < posicion; i++)
@@ -44,12 +45,12 @@ namespace EDD_ListaEnlazada_AimarOrtegaRamirez
         {
             Nodo nuevo = new Nodo(valor);
 
-            if (_fin == null)
+            if (_fin == null)       //solo 1 nodo 
             {
                 _inicio = nuevo;
                 _fin = nuevo;
             }
-            else
+            else                    //ya hay nodos
             {
                 _fin.Siguiente = nuevo;
                 _fin = nuevo;
@@ -61,22 +62,23 @@ namespace EDD_ListaEnlazada_AimarOrtegaRamirez
         public bool Insertar(int posicion, int valor)
         {
             if (posicion < 0 || posicion > _cantidad)
-                return false;
+                return false;                                   //No se puede insertar
 
-            if (posicion == _cantidad)  
+            if (posicion == _cantidad)          //no hay nodos antes, se agrega al final
             {
-                Agregar(valor);
+                Agregar(valor);                 
                 return true;
             }
 
-            Nodo nuevo = new Nodo(valor);
+            //Los demás casos: 
+            Nodo nuevo = new Nodo(valor);           
 
-            if (posicion == 0)           
+            if (posicion == 0)           //recorrer 1
             {
                 nuevo.Siguiente = _inicio;
                 _inicio = nuevo;
             }
-            else                         
+            else               //recorrer 2          
             {
                 Nodo anterior = ObtenerNodo(posicion - 1);
                 nuevo.Siguiente = anterior.Siguiente;  
@@ -89,9 +91,9 @@ namespace EDD_ListaEnlazada_AimarOrtegaRamirez
         public bool Eliminar(int posicion)
         {
             if (posicion < 0 || posicion >= _cantidad)
-                return false;
+                return false;                       //No se puede eliminar
 
-            if (posicion == 0)                    
+            if (posicion == 0)                    //eliminar el primer nodo
             {
                 _inicio = _inicio!.Siguiente;     
                 if (_inicio == null)              
@@ -102,7 +104,7 @@ namespace EDD_ListaEnlazada_AimarOrtegaRamirez
                 Nodo anterior = ObtenerNodo(posicion - 1);
                 Nodo eliminado = anterior.Siguiente!;
                 anterior.Siguiente = eliminado.Siguiente;  
-                if (eliminado == _fin)                     
+                if (eliminado == _fin)
                     _fin = anterior;
             }
             _cantidad--;
@@ -113,9 +115,9 @@ namespace EDD_ListaEnlazada_AimarOrtegaRamirez
         public bool Cambiar(int posicion, int valor)
         {
             if (posicion < 0 || posicion >= _cantidad)
-                return false;
+                return false;                       //no se puede cambiar
 
-            ObtenerNodo(posicion).Dato = valor;  
+            ObtenerNodo(posicion).Dato = valor;     //cambiar el valor del nodo
             return true;
         }
 
@@ -124,7 +126,7 @@ namespace EDD_ListaEnlazada_AimarOrtegaRamirez
         {
             Vaciar();
             Random random = new Random(semilla);
-            for (int i = 0; i < cantidad; i++)
+            for (int i = 0; i < cantidad; i++)      //llenar los nodos con datos random
             {
                 Agregar(random.Next(minimo, maximo + 1));
             }
@@ -137,7 +139,6 @@ namespace EDD_ListaEnlazada_AimarOrtegaRamirez
             _cantidad = 0;
         }
         //6. Tostring
-
         public override string ToString()
         {
             return ToString(_cantidad);
@@ -151,20 +152,65 @@ namespace EDD_ListaEnlazada_AimarOrtegaRamirez
             Nodo? actual = _inicio;
             int mostrados = 0;
 
-            while (actual != null && mostrados < maximo)
+            while (actual != null && mostrados < maximo)   //mientras no llegue al final de la lista y no se hayan mostrado todos los elementos
             {
-                texto.Append(actual.Dato);
-                if (actual.Siguiente != null)
-                    texto.Append(" > ");
-                actual = actual.Siguiente;
+                texto.Append(actual.Dato);      //construir la cadena desde el inicio 
+                if (actual.Siguiente != null)       //no ha llegado al final de la lista
+                    texto.Append(" > ");    //concatenarle un separador
+                actual = actual.Siguiente;  //avanzar al siguiente nodo
                 mostrados++;
             }
 
-            if (actual != null)   
-                texto.Append("... (" + (_cantidad - mostrados) + " más)");
+            if (actual != null)         //ya  no se mostraron todos los elementos 
+                texto.Append("... (" + (_cantidad - mostrados) + " mas)");
 
             return texto.ToString();
         }
+        //7. Es par
+        public bool EsPar(int numero)
+        {
+            return numero % 2 == 0;   // si el residuo entre 2 es 0, es par
+        }
 
+        //8. Es primo
+        public bool EsPrimo(int numero)
+        {
+            if (numero < 2)          // 0, 1 y negativos no son primos
+                return false;
+
+            int limite = (int)Math.Sqrt(numero);   // se calcula una sola vez
+            for (int i = 2; i <= limite; i++)
+            {
+                if (numero % i == 0)
+                    return false;
+            }
+            return true;
+        }
+        //9. Obtener pares
+        public MiListaEnlazada ObtenerPares()
+        {
+            MiListaEnlazada pares = new MiListaEnlazada();
+            Nodo? actual = _inicio;
+            while (actual != null)
+            {
+                if (EsPar(actual.Dato))
+                    pares.Agregar(actual.Dato);
+                actual = actual.Siguiente;
+            }
+            return pares;
+        }
+        //10. Obtener primos
+        public MiListaEnlazada ObtenerPrimos()
+        {
+            MiListaEnlazada primos = new MiListaEnlazada();
+            Nodo? actual = _inicio;
+            while (actual != null)
+            {
+                if (EsPrimo(actual.Dato))
+                    primos.Agregar(actual.Dato);
+                actual = actual.Siguiente;
+            }
+            return primos;
+        }
     }
 }
