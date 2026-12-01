@@ -259,5 +259,101 @@ namespace EDD_ListaEnlazada_AimarOrtegaRamirez
             }
             return posiciones;
         }
+
+        //14. Burbuja
+        public void OrdenamientoBurbuja()
+        {
+            if (_cantidad < 2) return;
+
+            bool huboCambio;
+            Nodo? limite = null;   // desde aquí hasta el final ya está ordenado
+
+            do
+            {
+                huboCambio = false;
+                Nodo actual = _inicio!;
+
+                while (actual.Siguiente != limite)
+                {
+                    Nodo siguiente = actual.Siguiente!;
+                    if (actual.Dato > siguiente.Dato)
+                    {
+                        int temporal = actual.Dato;
+                        actual.Dato = siguiente.Dato;
+                        siguiente.Dato = temporal;
+                        huboCambio = true;
+                    }
+                    actual = siguiente;
+                }
+                limite = actual;
+            } while (huboCambio);
+        }
+
+        //15. Seleccion
+        public void OrdenamientoSeleccion()
+        {
+            Nodo? i = _inicio;
+
+            while (i != null && i.Siguiente != null)
+            {
+                Nodo minimo = i;
+                Nodo? j = i.Siguiente;
+
+                while (j != null)
+                {
+                    if (j.Dato < minimo.Dato)
+                        minimo = j;
+                    j = j.Siguiente;
+                }
+
+                if (minimo != i)
+                {
+                    int temporal = i.Dato;
+                    i.Dato = minimo.Dato;
+                    minimo.Dato = temporal;
+                }
+                i = i.Siguiente;
+            }
+        }
+
+        //16. Insercion
+        public void OrdenamientoInsercion()
+        {
+            if (_cantidad < 2) return;
+
+            Nodo? ordenada = null;
+            Nodo? actual = _inicio;
+
+            while (actual != null)
+            {
+                Nodo? siguiente = actual.Siguiente;   
+
+                if (ordenada == null || actual.Dato <= ordenada.Dato)
+                {
+                    actual.Siguiente = ordenada;      
+                    ordenada = actual;
+                }
+                else
+                {
+                    Nodo buscador = ordenada;
+                    while (buscador.Siguiente != null && buscador.Siguiente.Dato < actual.Dato)
+                    {
+                        buscador = buscador.Siguiente;
+                    }
+                    actual.Siguiente = buscador.Siguiente;
+                    buscador.Siguiente = actual;
+                }
+
+                actual = siguiente;
+            }
+
+            _inicio = ordenada;
+
+            Nodo ultimo = _inicio!;
+            while (ultimo.Siguiente != null)
+                ultimo = ultimo.Siguiente;
+            _fin = ultimo;
+        }
+
     }
 }
